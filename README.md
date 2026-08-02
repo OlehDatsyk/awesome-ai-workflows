@@ -33,24 +33,24 @@ This is not a prompt collection. It's a set of engineering blueprints for the sy
 
 ```
 awesome-ai-workflows/
-├── README.md                 # This file - concepts, index, best practices
-├── chatbots/                 # Conversational AI workflows
-├── content/                  # Content & translation generation workflows
-├── coding/                   # Developer-facing AI workflows
-├── business/                 # Internal business/productivity workflows
-├── research/                 # Research and synthesis workflows
-├── automation/               # Task/agent automation workflows
-├── email/                    # Email drafting & triage workflows
-├── marketing/                # Marketing & campaign workflows
-├── customer-support/         # Support deflection & ticketing workflows
-├── education/                # Learning & interview-prep workflows
-├── data-analysis/            # SQL, Excel, and analytics workflows
-├── images/                   # Vision / image analysis workflows
-├── documents/                # Document & PDF intelligence workflows
-├── rag/                      # Retrieval-augmented generation workflows
-├── voice/                    # Speech-to-text / voice assistant workflows
-├── agents/                   # Agent design patterns & multi-agent systems
-└── examples/                 # End-to-end reference implementations
+├── README.md # This file - concepts, index, best practices
+├── chatbots/ # Conversational AI workflows
+├── content/ # Content & translation generation workflows
+├── coding/ # Developer-facing AI workflows
+├── business/ # Internal business/productivity workflows
+├── research/ # Research and synthesis workflows
+├── automation/ # Task/agent automation workflows
+├── email/ # Email drafting & triage workflows
+├── marketing/ # Marketing & campaign workflows
+├── customer-support/ # Support deflection & ticketing workflows
+├── education/ # Learning & interview-prep workflows
+├── data-analysis/ # SQL, Excel, and analytics workflows
+├── images/ # Vision / image analysis workflows
+├── documents/ # Document & PDF intelligence workflows
+├── rag/ # Retrieval-augmented generation workflows
+├── voice/ # Speech-to-text / voice assistant workflows
+├── agents/ # Agent design patterns & multi-agent systems
+└── examples/ # End-to-end reference implementations
 ```
 
 ## Workflow Index
