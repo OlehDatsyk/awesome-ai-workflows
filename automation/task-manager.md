@@ -32,7 +32,7 @@ flowchart TD
 ## Step-by-Step Process
 1. Parse the natural-language request to determine the intended operation: create, update, complete, delete, or query.
 2. For creation, extract structured fields: task title, due date (resolve relative dates like "next Friday" to an absolute date), priority, tags/project.
-3. For updates/completion, resolve which existing task is being referenced — using fuzzy matching against the user's current task list, and asking for clarification if ambiguous.
+3. For updates/completion, resolve which existing task is being referenced - using fuzzy matching against the user's current task list, and asking for clarification if ambiguous.
 4. Execute the operation via a scoped function call against the task store.
 5. For queries ("what's due this week?"), retrieve and filter tasks, then present a concise, prioritized summary rather than a raw dump.
 6. Confirm the action taken back to the user in plain language.

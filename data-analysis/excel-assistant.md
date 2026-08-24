@@ -8,7 +8,7 @@ The assistant reads the current spreadsheet state (via an Excel/Sheets API or ad
 
 - **Sheet Reader**: extracts current cell values, formulas, structure
 - **Operation Planner**: LLM decides which operation(s) to perform
-- **Function Layer**: constrained tools — `set_cell`, `add_formula`, `create_chart`, `sort_range`, etc.
+- **Function Layer**: constrained tools - `set_cell`, `add_formula`, `create_chart`, `sort_range`, etc.
 - **Confirmation Gate**: destructive/bulk operations require explicit user approval
 - **Executor**: applies changes via the spreadsheet API
 
@@ -60,7 +60,7 @@ flowchart TD
 
 ## Example
 **Request:** "Remove all rows where revenue is zero."
-**Behavior:** This is a destructive bulk operation — the assistant identifies the matching rows, shows a preview count ("this will delete 14 rows"), and waits for explicit confirmation before executing.
+**Behavior:** This is a destructive bulk operation - the assistant identifies the matching rows, shows a preview count ("this will delete 14 rows"), and waits for explicit confirmation before executing.
 
 ## Error Handling
 - **Formula produces `#REF!`/`#DIV/0!` errors**: validate generated formulas against sample data before insertion; if errors are detected, adjust (e.g., wrap with `IFERROR`) or surface the issue rather than inserting a broken formula.
@@ -70,6 +70,6 @@ flowchart TD
 
 ## Possible Improvements
 - Add a natural-language "explain this formula" mode for auditing existing complex spreadsheets.
-- Support multi-step transformations described as a single request (clean data → pivot → chart) as one planned sequence with one confirmation.
+- Support multi-step transformations described as a single request (clean data -> pivot -> chart) as one planned sequence with one confirmation.
 - Detect and flag likely data-quality issues (mixed types in a column, inconsistent date formats) proactively.
 - Version/snapshot the sheet before bulk operations to support one-click rollback.

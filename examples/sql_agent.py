@@ -100,7 +100,7 @@ def ask_sql_assistant(question: str, max_retries: int = 2) -> str:
         final = client.messages.create(model=MODEL, max_tokens=1024, tools=TOOLS, messages=messages)
         return final.content[0].text
 
-    return "Could not produce a valid query after retries — please rephrase your question."
+    return "Could not produce a valid query after retries - please rephrase your question."
 
 
 if __name__ == "__main__":

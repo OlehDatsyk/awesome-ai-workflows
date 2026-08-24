@@ -1,7 +1,7 @@
 # Image Analysis
 
 ## Goal
-Extract structured information from images — objects, text (OCR), scene descriptions, quality/compliance checks — using multimodal vision models, suited to use cases like product cataloging, document scanning, and content moderation.
+Extract structured information from images - objects, text (OCR), scene descriptions, quality/compliance checks - using multimodal vision models, suited to use cases like product cataloging, document scanning, and content moderation.
 
 ## Architecture
 Images are preprocessed (resize/normalize), sent to a multimodal model alongside a task-specific prompt or function-calling schema, and results are validated/post-processed depending on the use case (structured extraction vs. open-ended description).

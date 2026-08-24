@@ -58,7 +58,7 @@ A streamed sequence of text chunks, reassembled client-side:
 {
   "session_id": "sess_8891",
   "role": "assistant",
-  "content": "Sure — we agreed to prioritize the billing migration in Q3 and push the analytics dashboard to Q4...",
+  "content": "Sure - we agreed to prioritize the billing migration in Q3 and push the analytics dashboard to Q4...",
   "finish_reason": "stop"
 }
 ```

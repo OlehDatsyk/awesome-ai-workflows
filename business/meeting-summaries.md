@@ -1,14 +1,14 @@
 # Meeting Summaries
 
 ## Goal
-Convert raw meeting transcripts (from Zoom, Teams, Meet, or live recording) into structured, actionable summaries: key decisions, action items with owners, and open questions — without losing important nuance.
+Convert raw meeting transcripts (from Zoom, Teams, Meet, or live recording) into structured, actionable summaries: key decisions, action items with owners, and open questions - without losing important nuance.
 
 ## Architecture
 Audio is transcribed (or ingested as text if already transcribed), diarized by speaker, then passed through a multi-step summarization chain that separates factual summarization from action-item extraction to improve reliability.
 
 - **Transcription Service**: speech-to-text with speaker diarization
 - **Preprocessor**: cleans filler words, merges fragmented turns
-- **Summarizer**: LLM chain (summary → decisions → action items)
+- **Summarizer**: LLM chain (summary -> decisions -> action items)
 - **Output Formatter**: structured JSON + human-readable doc
 - **Delivery**: posts to Slack/email/task manager
 
@@ -29,7 +29,7 @@ flowchart TD
 2. Clean the transcript: remove filler words, merge fragmented sentences, tag speakers by name if known.
 3. Generate a narrative summary of the meeting's overall content and purpose.
 4. In a separate pass, extract explicit decisions that were made, quoting the relevant discussion briefly.
-5. In a further pass, extract action items, inferring the responsible owner from context ("I'll handle the deploy" → owner: speaker) and any stated deadlines.
+5. In a further pass, extract action items, inferring the responsible owner from context ("I'll handle the deploy" -> owner: speaker) and any stated deadlines.
 6. Format the result as a structured document (summary, decisions, action items, open questions).
 7. Deliver to the configured destination (Slack channel, email digest, or directly into a task manager via `automation/task-manager.md`).
 
@@ -62,7 +62,7 @@ flowchart TD
 
 ## Example
 **Transcript excerpt:** "Bob: I'll get the timeline doc updated by end of week."
-**Extraction:** Action item — owner: Bob, task: "Update launch timeline doc," due: end of week (resolved to a concrete date).
+**Extraction:** Action item - owner: Bob, task: "Update launch timeline doc," due: end of week (resolved to a concrete date).
 
 ## Error Handling
 - **Poor audio quality / low transcription confidence**: flag affected segments as "[inaudible]" rather than guessing content, and lower confidence on any action items derived near those segments.

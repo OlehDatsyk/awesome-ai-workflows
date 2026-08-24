@@ -32,7 +32,7 @@ flowchart TD
 2. Fetch the diff along with enough surrounding file context for the model to reason about correctness (not just the changed lines).
 3. Run fast deterministic static analysis (linters, security scanners) in parallel.
 4. Prompt-chain step 1: ask the model to summarize the intent of the change in plain language.
-5. Prompt-chain step 2: ask the model to identify concrete issues — bugs, security risks, missed edge cases, and design concerns — citing specific line numbers.
+5. Prompt-chain step 2: ask the model to identify concrete issues - bugs, security risks, missed edge cases, and design concerns - citing specific line numbers.
 6. Prompt-chain step 3: prioritize issues (blocking / suggestion / nitpick) and draft concise, specific comments.
 7. Merge LLM findings with static analysis output, deduplicating overlapping issues.
 8. Post a single structured review comment to the PR with inline annotations where supported.
@@ -60,7 +60,7 @@ flowchart TD
       "severity": "blocking",
       "file": "webhook.py",
       "line": 47,
-      "comment": "Retry loop has no max attempt cap — could loop indefinitely on persistent 500s."
+      "comment": "Retry loop has no max attempt cap - could loop indefinitely on persistent 500s."
     },
     {
       "severity": "suggestion",

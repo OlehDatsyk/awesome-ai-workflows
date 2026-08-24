@@ -27,7 +27,7 @@ flowchart TD
 ```
 
 ## Step-by-Step Process
-1. Retrieve relevant schema metadata (table names, columns, types, relationships) — for large schemas, use RAG to fetch only relevant tables rather than injecting the full schema.
+1. Retrieve relevant schema metadata (table names, columns, types, relationships) - for large schemas, use RAG to fetch only relevant tables rather than injecting the full schema.
 2. Prompt the model to generate a SQL query via a `run_sql` function call, given the question and schema context.
 3. Validate the generated SQL: reject any `INSERT`/`UPDATE`/`DELETE`/`DROP`/`ALTER` statements, and check that referenced tables are on an explicit allowlist.
 4. If validation fails, return the specific error to the model and request a corrected query (bounded retry loop).
@@ -59,13 +59,13 @@ flowchart TD
 
 ## Example
 **Question:** "Delete all test orders from the database."
-**Behavior:** The validator rejects this outright — the SQL assistant is read-only by design and never executes DML/DDL regardless of how the request is phrased; it responds explaining this limitation and suggests contacting an engineer with appropriate access.
+**Behavior:** The validator rejects this outright - the SQL assistant is read-only by design and never executes DML/DDL regardless of how the request is phrased; it responds explaining this limitation and suggests contacting an engineer with appropriate access.
 
 ## Error Handling
 - **Generated SQL references non-existent columns/tables**: catch via validation against actual schema metadata before execution; request regeneration with the specific error.
 - **Query timeout on large tables**: return a partial-result warning and suggest adding filters/date ranges.
-- **Ambiguous question** (e.g., "top products" — by revenue or units?): ask a clarifying question rather than guessing the metric.
-- **Validator blocks a legitimate read query due to an overly strict allowlist**: log the block for the allowlist maintainer to review and expand if appropriate — never bypass validation to "just answer."
+- **Ambiguous question** (e.g., "top products" - by revenue or units?): ask a clarifying question rather than guessing the metric.
+- **Validator blocks a legitimate read query due to an overly strict allowlist**: log the block for the allowlist maintainer to review and expand if appropriate - never bypass validation to "just answer."
 
 ## Possible Improvements
 - Add query result caching for frequently asked questions.

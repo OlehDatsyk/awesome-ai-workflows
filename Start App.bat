@@ -3,9 +3,9 @@ setlocal EnableDelayedExpansion
 title Awesome AI Workflows - Launcher
 cd /d "%~dp0"
 
-echo ============================================================
-echo   Awesome AI Workflows - Windows Launcher
-echo ============================================================
+echo =====================================================================
+echo   Awesome AI Workflows - Windows Launcher (Was made by Oleh Datsyk)
+echo =====================================================================
 echo.
 
 REM --- 1. Verify Python is installed ---------------------------------------

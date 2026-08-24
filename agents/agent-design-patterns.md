@@ -1,7 +1,7 @@
 # Agent Design Patterns
 
 ## Goal
-Document the core patterns for building safe, reliable agentic AI systems — where the model has autonomy over which steps to take — as a reference for any workflow in this repo that requires agentic behavior (research, travel planning, complex automation).
+Document the core patterns for building safe, reliable agentic AI systems - where the model has autonomy over which steps to take - as a reference for any workflow in this repo that requires agentic behavior (research, travel planning, complex automation).
 
 ## Architecture
 This document is a pattern reference rather than a single pipeline. It covers the ReAct loop, planner/executor separation, and multi-agent supervisor patterns, along with the guardrails required to run them safely in production.
@@ -25,12 +25,12 @@ flowchart TD
 ## Step-by-Step Process (ReAct-style single agent)
 1. Receive the task and an explicit definition of "done" (a success condition, not just "keep going until it feels finished").
 2. Reason about the next action needed to make progress toward the goal.
-3. If a tool is needed, select from an explicit allowlist of available tools — never allow the agent to invent or access tools outside this list.
+3. If a tool is needed, select from an explicit allowlist of available tools - never allow the agent to invent or access tools outside this list.
 4. Execute the tool call, capturing structured results.
 5. Observe the result and update the agent's working state/scratchpad.
 6. Re-evaluate whether the success condition is met.
 7. If not met, repeat from step 2, checked against hard caps on iteration count, wall-clock time, and cumulative cost.
-8. On success or cap exhaustion, return a result — always distinguishing "task completed" from "stopped due to limits" so downstream systems/users aren't misled about completeness.
+8. On success or cap exhaustion, return a result - always distinguishing "task completed" from "stopped due to limits" so downstream systems/users aren't misled about completeness.
 
 ## Multi-Agent Supervisor Pattern
 For complex tasks spanning multiple domains, a single agent with a large, general toolset is typically less reliable than a **supervisor agent** delegating to **specialist sub-agents**, each scoped to a narrow toolset and domain:
@@ -77,12 +77,12 @@ This pattern improves reliability because each sub-agent's tool surface and cont
 
 ## Example
 **Task:** "Book the cheapest flight to Chicago next week."
-**Behavior:** A safe agent design explicitly excludes the actual booking/payment tool from the allowlist for this kind of task — the agent researches and recommends options, then a human explicitly confirms and executes the booking through a separate, permissioned step. Irreversible/financial actions are never left to full agent autonomy.
+**Behavior:** A safe agent design explicitly excludes the actual booking/payment tool from the allowlist for this kind of task - the agent researches and recommends options, then a human explicitly confirms and executes the booking through a separate, permissioned step. Irreversible/financial actions are never left to full agent autonomy.
 
 ## Error Handling
 - **Infinite loop risk (agent repeats the same failing action)**: detect repeated identical tool calls with no state change and force-terminate with a clear failure status rather than burning the full iteration budget.
 - **Tool call outside allowlist attempted**: reject at the execution layer regardless of the model's reasoning, and log the attempt for prompt/guardrail review.
-- **Sub-agent failure in multi-agent pattern**: supervisor should handle a failed sub-agent gracefully — retry, substitute, or report partial results — rather than failing the entire task.
+- **Sub-agent failure in multi-agent pattern**: supervisor should handle a failed sub-agent gracefully - retry, substitute, or report partial results - rather than failing the entire task.
 - **Cost cap reached mid-task**: return partial results with explicit status, never silently truncate without flagging incompleteness.
 
 ## Possible Improvements

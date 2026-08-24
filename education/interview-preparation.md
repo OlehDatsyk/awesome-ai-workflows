@@ -1,10 +1,10 @@
 # Interview Preparation
 
 ## Goal
-Help candidates prepare for job interviews through role-specific mock questions, structured feedback on their answers, and targeted study recommendations — adapting difficulty based on demonstrated performance.
+Help candidates prepare for job interviews through role-specific mock questions, structured feedback on their answers, and targeted study recommendations - adapting difficulty based on demonstrated performance.
 
 ## Architecture
-A multi-step pipeline: job/role analysis → question generation → simulated interview loop → answer evaluation → personalized feedback report. Runs as a bounded multi-turn session with adaptive difficulty.
+A multi-step pipeline: job/role analysis -> question generation -> simulated interview loop -> answer evaluation -> personalized feedback report. Runs as a bounded multi-turn session with adaptive difficulty.
 
 - **Role Analyzer**: extracts key competencies from job description/role
 - **Question Generator**: produces relevant behavioral/technical questions
@@ -68,7 +68,7 @@ flowchart TD
 
 ## Error Handling
 - **Off-topic or evasive answers**: score honestly as weak/incomplete rather than inflating feedback to be encouraging at the expense of accuracy.
-- **Overly harsh/discouraging feedback risk**: apply a tone guardrail — feedback must be specific and constructive, never generically negative or demoralizing.
+- **Overly harsh/discouraging feedback risk**: apply a tone guardrail - feedback must be specific and constructive, never generically negative or demoralizing.
 - **Ambiguous job description**: ask a clarifying question about seniority/focus area before generating questions, rather than guessing competency weight.
 - **Session abandoned mid-way**: still generate a partial feedback report from questions completed so far.
 

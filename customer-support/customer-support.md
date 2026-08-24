@@ -1,7 +1,7 @@
 # Customer Support
 
 ## Goal
-Deflect common support tickets with accurate, grounded self-service answers while reliably escalating complex, sensitive, or low-confidence cases to a human agent — without ever fabricating policy or account details.
+Deflect common support tickets with accurate, grounded self-service answers while reliably escalating complex, sensitive, or low-confidence cases to a human agent - without ever fabricating policy or account details.
 
 ## Architecture
 Incoming tickets are classified, matched against a knowledge base via RAG, and either answered directly or escalated. Account-specific actions (refunds, cancellations) go through function calling against internal systems with defined permission boundaries.
@@ -56,7 +56,7 @@ flowchart TD
 ```json
 {
   "category": "shipping/refund",
-  "answer": "I'm sorry about the delay — since it's been over 10 business days past the estimated delivery date, you're eligible for a full refund under our shipping policy. I've processed a refund of $34.99 to your original payment method.",
+  "answer": "I'm sorry about the delay - since it's been over 10 business days past the estimated delivery date, you're eligible for a full refund under our shipping policy. I've processed a refund of $34.99 to your original payment method.",
   "kb_sources": ["Shipping Delay Policy"],
   "action_taken": "refund_processed",
   "escalated": false
@@ -65,7 +65,7 @@ flowchart TD
 
 ## Example
 **Ticket:** "I want to cancel my subscription and get a refund for the last 3 months, this is unacceptable."
-**Behavior:** Multi-month retroactive refund exceeds auto-approval policy and the tone signals escalated frustration — the system drafts a proposed response but routes to a human agent with full context rather than auto-resolving.
+**Behavior:** Multi-month retroactive refund exceeds auto-approval policy and the tone signals escalated frustration - the system drafts a proposed response but routes to a human agent with full context rather than auto-resolving.
 
 ## Error Handling
 - **No relevant KB match**: escalate rather than generating an ungrounded guess; never present a policy that isn't verifiably in the knowledge base.

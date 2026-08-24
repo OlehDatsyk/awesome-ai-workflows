@@ -1,10 +1,10 @@
 # Blog Generation
 
 ## Goal
-Produce publish-ready long-form blog content from a topic brief, maintaining a consistent voice/style, factual grounding, and SEO structure — via a prompt chain rather than a single generation pass.
+Produce publish-ready long-form blog content from a topic brief, maintaining a consistent voice/style, factual grounding, and SEO structure - via a prompt chain rather than a single generation pass.
 
 ## Architecture
-A four-stage prompt chain: outline → draft → self-critique → polish, with an optional research/fact-check step inserted before drafting for topics requiring current information.
+A four-stage prompt chain: outline -> draft -> self-critique -> polish, with an optional research/fact-check step inserted before drafting for topics requiring current information.
 
 - **Brief Intake**: topic, audience, tone, target length, keywords
 - **Outliner**: generates a structured outline

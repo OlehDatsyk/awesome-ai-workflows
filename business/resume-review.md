@@ -1,12 +1,12 @@
 # Resume Review
 
 ## Goal
-Provide structured, consistent evaluation of resumes against a job description — extracting candidate qualifications, scoring fit, and flagging gaps — to support (not replace) human hiring decisions.
+Provide structured, consistent evaluation of resumes against a job description - extracting candidate qualifications, scoring fit, and flagging gaps - to support (not replace) human hiring decisions.
 
 ## Architecture
 Resumes are parsed into structured fields via function calling, then compared against a job description through a scoring rubric. The system explicitly avoids proxy signals unrelated to job qualifications (e.g., school prestige, name-based inference) in its scoring instructions.
 
-- **Parser**: resume file → structured fields (function calling)
+- **Parser**: resume file -> structured fields (function calling)
 - **JD Analyzer**: extracts required/preferred qualifications from job description
 - **Scorer**: LLM compares candidate fields against JD requirements
 - **Bias Guardrail**: prompt-level and output-level checks against protected-class proxies
@@ -42,7 +42,7 @@ flowchart TD
 ```json
 {
   "resume_file": "candidate_resume.pdf",
-  "job_description": "Senior Backend Engineer — 5+ years Python, distributed systems, AWS required."
+  "job_description": "Senior Backend Engineer - 5+ years Python, distributed systems, AWS required."
 }
 ```
 

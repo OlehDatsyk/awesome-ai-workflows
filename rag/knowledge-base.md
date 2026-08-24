@@ -1,13 +1,13 @@
 # Knowledge Base
 
 ## Goal
-Provide a persistent, continuously updated knowledge base that grounds AI responses in an organization's own content (docs, wikis, tickets, policies), supporting accurate, citable answers at scale — the general-purpose RAG foundation underlying several other workflows in this repo.
+Provide a persistent, continuously updated knowledge base that grounds AI responses in an organization's own content (docs, wikis, tickets, policies), supporting accurate, citable answers at scale - the general-purpose RAG foundation underlying several other workflows in this repo.
 
 ## Architecture
 A full RAG lifecycle: ingestion pipeline keeps the index fresh as source content changes, a hybrid retrieval layer combines vector and keyword search, and a reranking + synthesis layer produces grounded, cited answers.
 
 - **Connectors**: pull content from source systems (Confluence, Notion, Google Drive, Zendesk, internal wikis)
-- **Ingestion Pipeline**: parse, chunk, embed, index — triggered on content change (webhook or scheduled sync)
+- **Ingestion Pipeline**: parse, chunk, embed, index - triggered on content change (webhook or scheduled sync)
 - **Hybrid Retriever**: vector similarity + keyword (BM25) search
 - **Reranker**: cross-encoder reranking of top candidates
 - **Synthesizer**: generates grounded, cited answers

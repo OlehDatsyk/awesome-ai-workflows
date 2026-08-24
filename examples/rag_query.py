@@ -27,7 +27,7 @@ def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]
 
 
 def embed(texts: list[str]) -> np.ndarray:
-    """Placeholder embedding call — replace with your embedding provider."""
+    """Placeholder embedding call - replace with your embedding provider."""
     # In production: call an embeddings API (e.g., Voyage AI, OpenAI, Cohere).
     raise NotImplementedError("Wire this up to your embedding provider of choice.")
 

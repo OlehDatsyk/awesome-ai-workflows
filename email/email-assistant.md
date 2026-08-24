@@ -1,7 +1,7 @@
 # Email Assistant
 
 ## Goal
-Triage incoming email, draft context-aware replies, and perform actions (schedule, label, forward) via function calling — while keeping all send actions gated behind explicit user approval.
+Triage incoming email, draft context-aware replies, and perform actions (schedule, label, forward) via function calling - while keeping all send actions gated behind explicit user approval.
 
 ## Architecture
 Incoming emails are classified by intent, relevant context is retrieved (thread history, CRM data), a draft reply is generated with function-calling access to calendar/CRM tools, and the draft is surfaced to the user for approval before sending.
@@ -35,7 +35,7 @@ flowchart TD
 3. For action-needed emails, retrieve thread history and any related CRM/calendar context.
 4. Generate a draft reply, using function calling to look up calendar availability or CRM records as needed (e.g., "check open slots next week" before proposing a meeting time).
 5. Present the draft to the user with the reasoning/context used to generate it.
-6. Gate sending behind explicit user approval — the assistant never sends autonomously.
+6. Gate sending behind explicit user approval - the assistant never sends autonomously.
 7. On approval, send via the email provider API; on edit, incorporate feedback and update the draft; on discard, log for future prompt improvement.
 
 ## Required APIs
@@ -59,7 +59,7 @@ flowchart TD
 ```json
 {
   "classification": "action-needed",
-  "draft_reply": "Happy to push it — I have openings Tuesday 2pm or Wednesday 10am next week, either work for you?",
+  "draft_reply": "Happy to push it - I have openings Tuesday 2pm or Wednesday 10am next week, either work for you?",
   "tool_calls_used": ["calendar.get_availability"],
   "requires_approval": true
 }
@@ -71,7 +71,7 @@ flowchart TD
 
 ## Error Handling
 - **Ambiguous intent**: default to flagging for human triage rather than guessing and auto-filing incorrectly.
-- **Tool call failure (calendar/CRM unavailable)**: generate the draft without that data, clearly noting "couldn't check calendar — please confirm availability" rather than fabricating times.
+- **Tool call failure (calendar/CRM unavailable)**: generate the draft without that data, clearly noting "couldn't check calendar - please confirm availability" rather than fabricating times.
 - **Send API failure after approval**: retry with backoff; notify the user immediately if the send ultimately fails so they aren't left assuming it went out.
 - **Suspected phishing/spoofing**: flag rather than draft a reply, and never auto-execute any linked action from a suspicious email.
 

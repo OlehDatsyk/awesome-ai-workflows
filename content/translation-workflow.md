@@ -1,10 +1,10 @@
 # Translation Workflow
 
 ## Goal
-Translate content between languages while preserving tone, idiom, formatting, and domain-specific terminology — with a verification pass to catch mistranslations before delivery.
+Translate content between languages while preserving tone, idiom, formatting, and domain-specific terminology - with a verification pass to catch mistranslations before delivery.
 
 ## Architecture
-A three-stage chain: initial translation → back-translation verification → terminology/formatting fix-up. Domain glossaries are injected into the prompt for specialized content (legal, medical, technical).
+A three-stage chain: initial translation -> back-translation verification -> terminology/formatting fix-up. Domain glossaries are injected into the prompt for specialized content (legal, medical, technical).
 
 - **Glossary Store**: domain-specific term mappings
 - **Translator**: primary translation pass

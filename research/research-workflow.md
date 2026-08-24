@@ -4,7 +4,7 @@
 Autonomously research a topic across multiple sources, synthesize findings into a coherent, well-cited report, and surface conflicting information rather than silently resolving it.
 
 ## Architecture
-An agentic loop plans sub-questions, searches/fetches sources via tool calling, evaluates source quality, and iteratively builds a synthesis document. This is a bounded agentic workflow — capped iterations, capped sources per sub-question.
+An agentic loop plans sub-questions, searches/fetches sources via tool calling, evaluates source quality, and iteratively builds a synthesis document. This is a bounded agentic workflow - capped iterations, capped sources per sub-question.
 
 - **Planner**: decomposes the research question into sub-questions
 - **Search Tool**: web search API
@@ -36,7 +36,7 @@ flowchart TD
 2. For each sub-question, call the search tool and retrieve candidate sources.
 3. Fetch full content for the most promising results (capped at N per sub-question).
 4. Evaluate each source for credibility (domain reputation, recency, primary vs. secondary source) and relevance.
-5. Extract specific, attributable facts from each source — never merge facts without keeping their source link.
+5. Extract specific, attributable facts from each source - never merge facts without keeping their source link.
 6. Repeat until all sub-questions are covered or the iteration cap is reached.
 7. Synthesize findings into a report, explicitly flagging any contradictions between sources rather than silently picking one.
 8. Return the report with inline citations linked to original sources.
@@ -81,4 +81,4 @@ flowchart TD
 - Add a dedicated fact-verification pass that cross-checks extracted claims against a second independent source before final synthesis.
 - Cache source evaluations to avoid re-fetching for related future queries.
 - Support user-in-the-loop checkpoints where the sub-question plan is shown before execution for approval.
-- Add domain-specific search routing (e.g., legal questions → legal databases) rather than general web search only.
+- Add domain-specific search routing (e.g., legal questions -> legal databases) rather than general web search only.

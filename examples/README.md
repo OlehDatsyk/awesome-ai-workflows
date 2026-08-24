@@ -1,6 +1,6 @@
 # Examples
 
-End-to-end reference implementations showing how to wire the patterns documented in this repo into working code. These are minimal, illustrative implementations — not production-hardened services — meant to show the shape of the integration.
+End-to-end reference implementations showing how to wire the patterns documented in this repo into working code. These are minimal, illustrative implementations - not production-hardened services - meant to show the shape of the integration.
 
 | Example | Demonstrates |
 |---|---|

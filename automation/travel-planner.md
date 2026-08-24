@@ -1,7 +1,7 @@
 # Travel Planner
 
 ## Goal
-Build a complete, bookable trip itinerary from a natural-language request — balancing budget, preferences, and logistics — using an agentic loop that searches flights/hotels/activities and adapts the plan based on availability and constraints.
+Build a complete, bookable trip itinerary from a natural-language request - balancing budget, preferences, and logistics - using an agentic loop that searches flights/hotels/activities and adapts the plan based on availability and constraints.
 
 ## Architecture
 An agent plans the trip structure first (destinations, dates, rough budget allocation), then iteratively calls search tools (flights, hotels, activities) to fill in and validate the plan, adjusting when constraints conflict (e.g., preferred hotel unavailable on given dates).
@@ -35,7 +35,7 @@ flowchart TD
 4. Search hotels for the relevant dates/location via a hotel search tool call.
 5. Search activities/points of interest for each day, respecting stated preferences.
 6. Track running cost against the stated budget after each tool call.
-7. If a constraint conflict arises (over budget, no availability), adjust the plan — try alternate dates, tiers, or nearby options — and re-search, bounded to a fixed number of adjustment iterations.
+7. If a constraint conflict arises (over budget, no availability), adjust the plan - try alternate dates, tiers, or nearby options - and re-search, bounded to a fixed number of adjustment iterations.
 8. Assemble the final day-by-day itinerary with booking links; do not execute any booking/purchase autonomously.
 
 ## Required APIs
@@ -71,11 +71,11 @@ flowchart TD
 
 ## Example
 **Request:** "Weekend trip to somewhere warm under $800, flexible on destination."
-**Behavior:** The agent treats destination as a search variable itself, evaluates a shortlist of warm destinations within flight-cost range, and picks the best-fit option before building the detailed itinerary — rather than asking the user to pre-name a single destination.
+**Behavior:** The agent treats destination as a search variable itself, evaluates a shortlist of warm destinations within flight-cost range, and picks the best-fit option before building the detailed itinerary - rather than asking the user to pre-name a single destination.
 
 ## Error Handling
 - **No flights/hotels within budget**: present the closest available option with the specific overage amount, rather than silently exceeding budget or returning nothing.
-- **Search API timeout/failure**: retry once, then present a partial itinerary clearly marked with the missing component (e.g., "flights pending — search temporarily unavailable").
+- **Search API timeout/failure**: retry once, then present a partial itinerary clearly marked with the missing component (e.g., "flights pending - search temporarily unavailable").
 - **Conflicting preferences** (e.g., "budget hotel" + "5-star only"): surface the conflict to the user for clarification rather than arbitrarily prioritizing one.
 - **Iteration cap reached without a full valid plan**: return the best partial plan with explicit notes on unresolved constraints.
 

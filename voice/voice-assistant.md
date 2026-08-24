@@ -1,10 +1,10 @@
 # Voice Assistant
 
 ## Goal
-Enable natural, low-latency spoken interaction with an AI system — transcribing speech, reasoning/responding, and synthesizing speech back — suitable for phone systems, in-app voice interfaces, or hands-free assistants.
+Enable natural, low-latency spoken interaction with an AI system - transcribing speech, reasoning/responding, and synthesizing speech back - suitable for phone systems, in-app voice interfaces, or hands-free assistants.
 
 ## Architecture
-A streaming pipeline: audio in → speech-to-text (streamed) → LLM (streamed) → text-to-speech (streamed), designed to minimize round-trip latency by overlapping stages wherever possible (e.g., starting TTS on the first sentence while the LLM is still generating the rest).
+A streaming pipeline: audio in -> speech-to-text (streamed) -> LLM (streamed) -> text-to-speech (streamed), designed to minimize round-trip latency by overlapping stages wherever possible (e.g., starting TTS on the first sentence while the LLM is still generating the rest).
 
 - **Audio Capture**: client-side mic stream
 - **STT Engine**: streaming speech-to-text
@@ -33,7 +33,7 @@ flowchart TD
 2. Run streaming speech-to-text, producing partial transcripts in real time.
 3. Detect end-of-utterance (via silence detection or explicit push-to-talk) to finalize the transcript.
 4. Send the finalized transcript (plus conversation context) to the LLM with streaming enabled.
-5. As the LLM produces complete sentences, immediately begin streaming those sentences to the TTS engine rather than waiting for the full response — this overlap is the primary latency optimization.
+5. As the LLM produces complete sentences, immediately begin streaming those sentences to the TTS engine rather than waiting for the full response - this overlap is the primary latency optimization.
 6. Stream synthesized audio to the user as it's generated.
 7. Continuously listen for user interruption (barge-in); if detected, immediately halt playback and generation, and begin processing the new input.
 8. Persist the turn to conversation history for context continuity, same as the text chat workflow.
@@ -64,7 +64,7 @@ Streamed audio response + transcript log:
 ```
 
 ## Example
-**User says:** "What's on my calendar—" then pauses and says "actually, what's the weather like?"
+**User says:** "What's on my calendar-" then pauses and says "actually, what's the weather like?"
 **Behavior:** The interruption handler detects the mid-utterance topic change/barge-in pattern, discards the incomplete calendar query, and processes the weather question as the actual request.
 
 ## Error Handling

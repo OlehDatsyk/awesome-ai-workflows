@@ -57,11 +57,11 @@ flowchart TD
 ## Output
 ```json
 {
-  "core_message": "Stop chasing invoices manually — automate the whole process in under 5 minutes.",
+  "core_message": "Stop chasing invoices manually - automate the whole process in under 5 minutes.",
   "assets": {
     "email": {"subject": "Invoicing shouldn't take all afternoon", "body": "..."},
     "linkedin": "Small business owners: how much time did you spend on invoicing this week? ...",
-    "google_ads": ["Automate Invoicing in 5 Min | Free Trial", "Stop Chasing Payments — Try It Free"]
+    "google_ads": ["Automate Invoicing in 5 Min | Free Trial", "Stop Chasing Payments - Try It Free"]
   }
 }
 ```

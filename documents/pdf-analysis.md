@@ -66,7 +66,7 @@ flowchart TD
 **Process:** OCR extracts line items and totals from each invoice table; the model aggregates totals across all extracted tables to answer a cross-document sum query.
 
 ## Error Handling
-- **Low OCR confidence**: flag specific pages/fields as "low confidence — please verify" rather than silently presenting uncertain numbers as fact.
+- **Low OCR confidence**: flag specific pages/fields as "low confidence - please verify" rather than silently presenting uncertain numbers as fact.
 - **Corrupted/password-protected PDF**: return a clear, specific error and prompt the user to provide credentials or an unprotected copy.
 - **Table extraction failure**: fall back to raw text extraction and note that table structure could not be reliably parsed.
 - **Multi-column layout misordering**: apply layout-aware reading order detection; if it fails, flag the page for manual review.
